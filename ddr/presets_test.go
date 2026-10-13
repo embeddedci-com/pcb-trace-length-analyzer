@@ -166,6 +166,13 @@ func TestMilsAreConvertedExactly(t *testing.T) {
 		math.Abs(ti.AddressToClock.MM-20*0.0254) > 1e-9 || !ti.StrobeToClock.Zero() {
 		t.Errorf("ti ddr4: %+v, want 10, 2 and 20 mil and no strobe to clock limit", ti)
 	}
+	// IMX6ULLHDG table 21: byte group 25 mil, clock pair 5 mil, address 0 to
+	// 200 mil short of the clock, and no lower bound on the strobe.
+	ull, _ := PresetByID("imx6ull-ddr3")
+	if math.Abs(ull.DataToStrobe.MM-25*0.0254) > 1e-9 || math.Abs(ull.IntraPair.MM-5*0.0254) > 1e-9 ||
+		math.Abs(ull.AddressToClock.MM-200*0.0254) > 1e-9 || !ull.StrobeToClock.Zero() {
+		t.Errorf("imx6ull ddr3: %+v, want 25, 5 and 200 mil and no strobe to clock limit", ull)
+	}
 	lp3, _ := PresetByID("rk3399-lpddr3")
 	if lp3.DataToStrobe.PS != 5 || lp3.AddressToClock.PS != 5 || lp3.StrobeToClock.PS != 150 {
 		t.Errorf("rk3399 lpddr3: %+v", lp3)
@@ -316,6 +323,8 @@ func TestPresetsForPart(t *testing.T) {
 		{"AM6254", []string{"am62x-lpddr4", "am62x-am64x-ddr4"}},
 		{"AM6442", []string{"am64x-lpddr4", "am62x-am64x-ddr4"}},
 		{"AM2434", []string{"am64x-lpddr4", "am62x-am64x-ddr4"}},
+		{"MCIMX6Y2CVM08AB", []string{"imx6ull-ddr3"}},
+		{"i.MX 6ULL", []string{"imx6ull-ddr3"}},
 		{"ATSAMA5D27C-CU", []string{"sama5d2-ddr3l"}},
 		// Written the way a schematic often does, with punctuation.
 		{"i.MX 8M Nano", []string{"imx93-imx8mp-imx8mn-lpddr4", "imx8mn-ddr4"}},
@@ -325,6 +334,9 @@ func TestPresetsForPart(t *testing.T) {
 		{"U3", nil},
 		{"BCM2711", nil},
 		{"MT7621", nil},
+		// The i.MX 6UL is a sibling with its own guide, not this one.
+		{"MCIMX6G2CVM05AB", nil},
+		{"i.MX 6UL", nil},
 	} {
 		var got []string
 		for _, p := range PresetsForPart(c.value) {

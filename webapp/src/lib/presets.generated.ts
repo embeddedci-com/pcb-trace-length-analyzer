@@ -1154,6 +1154,42 @@ export const PRESET_CATALOG: Preset[] = [
     ]
   },
   {
+    "id": "imx6ull-ddr3",
+    "name": "i.MX 6ULL, DDR3/DDR3L",
+    "vendor": "NXP",
+    "parts": [
+      "i.MX 6ULL",
+      "MCIMX6Y0",
+      "MCIMX6Y1",
+      "MCIMX6Y2"
+    ],
+    "memory": "DDR3/DDR3L",
+    "source": "NXP Hardware Development Guide for the i.MX 6ULL Applications Processor, IMX6ULLHDG Rev. 0 (2016-08), section 3.4.1, table 21",
+    "url": "https://www.zlgmcu.com/data/upload/file/highmpu/i.MX-6ULL-yhsc.pdf",
+    "note": "These are the guide's rules for routing by byte group. Address, command and control must be 0 to 200 mil shorter than the shortest clock, so like the STM32MP1 window this checks the size of the difference but not its direction. The guide also holds address and command to 25 mil of each other and control to 50 mil, which this tool does not separate from the clock check. The pair limit is the clock pair's 5 mil, tighter than the strobe pair's 10 mil. Data and strobe may be no longer than the shortest clock, with no lower bound, so the tool's default stands for strobe to clock. The clock itself is capped at 2 inches, which this tool does not check. Table 20, the alternative of routing everything to the clock length, asks for 25 mil on every signal. There are no LPDDR2 figures.",
+    "params": {
+      "data_to_strobe_mm": 0.635,
+      "data_to_strobe_ps": 0,
+      "intra_pair_mm": 0.127,
+      "intra_pair_ps": 0,
+      "address_to_clock_mm": 5.08,
+      "address_to_clock_ps": 0,
+      "strobe_to_clock_mm": 12.065,
+      "strobe_to_clock_ps": 0,
+      "max_chip_delta_mm": 35.0012,
+      "clock_offset_percent": 0
+    },
+    "unstated": [
+      "strobe_to_clock_mm",
+      "max_chip_delta_mm"
+    ],
+    "impedance": [
+      {
+        "chip": "i.MX 6ULL, MCIMX6Y0, MCIMX6Y1, MCIMX6Y2"
+      }
+    ]
+  },
+  {
     "id": "am62x-lpddr4",
     "name": "AM62x and AM62Lx, LPDDR4",
     "vendor": "Texas Instruments",
